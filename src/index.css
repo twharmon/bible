@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #faf6ee;
+  --bg-elevated: #f3ede0;
+  --bg-surface: #ffffff;
+  --bg-subtle: #ebe3d3;
+  --text: #1f1b16;
+  --text-muted: #5c5347;
+  --text-faint: #8c8172;
+  --border: #dfd6c5;
+  --border-strong: #c8bca6;
+  --accent: #8b2e2e;
+  --accent-soft: rgba(139, 46, 46, 0.12);
+  --accent-text: #ffffff;
+  --accent-2: #a0722a;
+  --accent-2-soft: rgba(160, 114, 42, 0.14);
+  --hover-word: rgba(160, 114, 42, 0.17);
+  --pinned-word: rgba(139, 46, 46, 0.18);
+  --pinned-ring: #8b2e2e;
+  --search-hit: rgba(160, 114, 42, 0.32);
+  --verse-num: #9b6e2d;
+  --shadow-sm: 0 1px 2px rgba(20, 16, 10, 0.06);
+  --shadow-md: 0 8px 24px rgba(20, 16, 10, 0.10);
+  --shadow-lg: 0 20px 50px rgba(20, 16, 10, 0.18);
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-greek: 'SBL Greek', 'Gentium Plus', 'Cardo', 'Noto Serif', 'Times New Roman', serif;
+  --font-hebrew: 'SBL Hebrew', 'Ezra SIL', 'Frank Ruhl Libre', 'Noto Serif Hebrew', 'Times New Roman', serif;
+  --font-english: 'Newsreader', 'Literata', 'Georgia', 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.font-greek {
+  font-family: var(--font-greek);
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+.font-hebrew {
+  font-family: var(--font-hebrew);
+  font-feature-settings: "kern" 1, "mark" 1, "mkmk" 1;
+}
+
+.font-english {
+  font-family: var(--font-english);
+  font-feature-settings: "kern" 1, "liga" 1, "onum" 1;
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+/* Word token styling */
+.scripture-word {
+  display: inline;
+  border-radius: 0.25rem;
+  padding: 0.04em 0.09em;
+  margin: 0 -0.04em;
+  transition: background-color 100ms ease, color 100ms ease, box-shadow 100ms ease;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.scripture-word.interactive {
+  cursor: pointer;
+}
+
+.scripture-word.interactive:hover,
+.scripture-word.is-hovered {
+  background-color: var(--hover-word);
+}
+
+.scripture-word.is-pinned {
+  background-color: var(--pinned-word);
+  box-shadow: inset 0 -2px 0 0 var(--pinned-ring);
+}
+
+.scripture-word.is-search-target {
+  background-color: var(--search-hit);
+  box-shadow: 0 0 0 1.5px var(--accent-2);
+}
+
+.scripture-word.has-qere {
+  text-decoration: underline dotted var(--accent-2);
+  text-underline-offset: 0.25em;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-faint);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+/* Lexicon rich text formatting */
+.lexicon-body b,
+.lexicon-body strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.lexicon-body i,
+.lexicon-body em {
+  color: var(--text-muted);
+}
+
+.lexicon-body .ref-link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-soft);
+  text-underline-offset: 2px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.lexicon-body .ref-link:hover {
+  text-decoration-color: var(--accent);
+}

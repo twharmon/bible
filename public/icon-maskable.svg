@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#1e2430"/>
+  <text x="172" y="258" font-family="Georgia, 'Times New Roman', serif" font-size="155" fill="#f5ede0" text-anchor="middle">Λ</text>
+  <text x="340" y="348" font-family="Georgia, 'Times New Roman', serif" font-size="155" fill="#d9ad67" text-anchor="middle">א</text>
+  <line x1="265" y1="145" x2="245" y2="370" stroke="#c89f5d" stroke-width="9" stroke-linecap="round" opacity="0.6"/>
+</svg>

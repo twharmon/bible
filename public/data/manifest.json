@@ -1,0 +1,26 @@
+{
+  "generatedAt": "2026-12-31T10:39:17.361Z",
+  "texts": {
+    "SBLGNT": 1062469,
+    "TISCH": 1203838,
+    "SRGNT": 1267300,
+    "BYZ": 450601,
+    "OSHB": 2657821,
+    "BSB": 1316638
+  },
+  "lexicons": {
+    "dodson": 260642,
+    "strongs-grk": 450425,
+    "strongs-heb": 616980,
+    "tbesg": 1590974,
+    "tbesh": 714793,
+    "abbott-smith": 996760,
+    "bdb": 758514
+  },
+  "apparatus": {
+    "byz-na28": 199038,
+    "masoretic-qk": 56623,
+    "sblgnt": 210745
+  },
+  "totalBytes": 13814161
+}
