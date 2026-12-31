@@ -581,7 +581,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         >
           {(
             [
-              { id: 'appearance', label: 'Themes & Mode' },
+              { id: 'appearance', label: 'Themes' },
               { id: 'greek', label: 'Greek (NT)' },
               { id: 'hebrew', label: 'Hebrew (OT)' },
               { id: 'english', label: 'English' },
