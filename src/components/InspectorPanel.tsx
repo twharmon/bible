@@ -34,6 +34,7 @@ import type {
   LanguageSettings,
   SelectedWordContext,
 } from '../types';
+import { Select } from './Select';
 
 export type InspectorTab = 'word' | 'apparatus' | 'commentary';
 
@@ -116,11 +117,6 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
     if (!selectedWord) return [];
     return apparatusNotes.filter((n) => n.verse === selectedWord.verse);
   }, [selectedWord, apparatusNotes]);
-
-  const verseCommentaries = useMemo(() => {
-    if (!selectedWord) return [];
-    return commentaries.filter((c) => c.verse === selectedWord.verse);
-  }, [selectedWord, commentaries]);
 
   if (!open) return null;
 
@@ -273,7 +269,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
             }}
           >
             <BookMarked className="w-3.5 h-3.5" />
-            <span>Word Info</span>
+            <span>Analysis</span>
           </button>
 
           <button
@@ -337,7 +333,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 >
                   <Info className="w-5 h-5" />
                 </div>
-                <div className="text-sm font-semibold">Word &amp; Verse Inspector</div>
+                <div className="text-sm font-semibold">Word &amp; Verse Analysis</div>
                 <p
                   className="text-xs leading-relaxed max-w-xs mx-auto"
                   style={{ color: 'var(--text-muted)' }}
@@ -357,7 +353,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                       {langSettings.showReferenceVerseInInfo
                         ? `, the whole verse in ${refVersionInfo?.shortName ?? langSettings.referenceVersionId}`
                         : ''}
-                      , apparatus notes, and commentaries.
+                      , and textual apparatus notes.
                     </>
                   )}
                 </p>
@@ -691,15 +687,12 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                         </span>
                       </div>
 
-                      <select
+                      <Select
+                        compact
                         value={langSettings.referenceVersionId}
                         onChange={(e) => onChangeReferenceVersion(e.target.value)}
-                        className="text-xs font-semibold rounded-md border px-1.5 py-0.5 cursor-pointer outline-none"
-                        style={{
-                          backgroundColor: 'var(--bg-surface)',
-                          borderColor: 'var(--border)',
-                          color: 'var(--accent)',
-                        }}
+                        className="font-semibold"
+                        style={{ color: 'var(--accent)' }}
                         aria-label="Reference verse version"
                       >
                         {compatibleRefVersions.map((v) => (
@@ -707,7 +700,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                             {v.shortName}
                           </option>
                         ))}
-                      </select>
+                      </Select>
                     </div>
 
                     {referenceLoading ? (
@@ -920,45 +913,6 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                       </button>
                     </div>
                     {verseApparatus.map((n, i) => renderApparatusCard(n, i))}
-                  </div>
-                )}
-
-                {/* Inline Verse Commentary Preview */}
-                {langSettings.showCommentaryInInfo && verseCommentaries.length > 0 && (
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between">
-                      <span
-                        className="text-[11px] font-semibold uppercase tracking-wider"
-                        style={{ color: 'var(--text-faint)' }}
-                      >
-                        Commentary ({book?.shortName} {selectedWord.chapter}:{selectedWord.verse})
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => onTabChange('commentary')}
-                        className="text-[11px] font-medium cursor-pointer"
-                        style={{ color: 'var(--accent)' }}
-                      >
-                        Full commentary →
-                      </button>
-                    </div>
-                    {verseCommentaries.map((c) => (
-                      <div
-                        key={`${c.commentaryId}-${c.verse}`}
-                        className="rounded-xl border p-3 space-y-1.5"
-                        style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--border)' }}
-                      >
-                        <div className="text-xs font-semibold" style={{ color: 'var(--accent)' }}>
-                          {c.commentaryName}
-                        </div>
-                        <p
-                          className="text-xs leading-relaxed m-0 line-clamp-6"
-                          style={{ color: 'var(--text-muted)' }}
-                        >
-                          {c.paragraphs.join('\n\n')}
-                        </p>
-                      </div>
-                    ))}
                   </div>
                 )}
               </>

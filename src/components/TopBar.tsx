@@ -8,6 +8,7 @@ import {
   Database,
   Monitor,
   Moon,
+  MoreHorizontal,
   PanelRightClose,
   PanelRightOpen,
   Search,
@@ -65,8 +66,10 @@ export const TopBar: React.FC<TopBarProps> = ({
 }) => {
   const [versionMenuOpen, setVersionMenuOpen] = useState(false);
   const [parallelMenuOpen, setParallelMenuOpen] = useState(false);
+  const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
   const versionMenuRef = useRef<HTMLDivElement>(null);
   const parallelMenuRef = useRef<HTMLDivElement>(null);
+  const mobileMoreRef = useRef<HTMLDivElement>(null);
 
   const book = BOOK_BY_ID.get(bookId);
   const version = VERSION_BY_ID.get(versionId);
@@ -79,6 +82,9 @@ export const TopBar: React.FC<TopBarProps> = ({
       }
       if (parallelMenuRef.current && !parallelMenuRef.current.contains(e.target as Node)) {
         setParallelMenuOpen(false);
+      }
+      if (mobileMoreRef.current && !mobileMoreRef.current.contains(e.target as Node)) {
+        setMobileMoreOpen(false);
       }
     }
     document.addEventListener('mousedown', handleOutside);
@@ -109,9 +115,10 @@ export const TopBar: React.FC<TopBarProps> = ({
         }}
       >
         {groups.map((grp) => {
-          const items = filterByCurrentTestament && book
-            ? grp.items.filter((v) => v.testaments.includes(book.testament))
-            : grp.items;
+          const items =
+            filterByCurrentTestament && book
+              ? grp.items.filter((v) => v.testaments.includes(book.testament))
+              : grp.items;
           if (items.length === 0) return null;
           return (
             <div key={grp.label} className="mb-2 last:mb-0">
@@ -150,10 +157,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                           </span>
                         )}
                       </div>
-                      <div
-                        className="text-xs truncate"
-                        style={{ color: 'var(--text-muted)' }}
-                      >
+                      <div className="text-xs truncate" style={{ color: 'var(--text-muted)' }}>
                         {v.name}
                       </div>
                     </div>
@@ -178,6 +182,13 @@ export const TopBar: React.FC<TopBarProps> = ({
       </div>
     );
   };
+
+  const colorModeLabel =
+    colorMode === 'auto'
+      ? `Theme: Auto (${isDark ? 'Dark' : 'Light'})`
+      : colorMode === 'dark'
+      ? 'Theme: Dark'
+      : 'Theme: Light';
 
   return (
     <header
@@ -230,15 +241,18 @@ export const TopBar: React.FC<TopBarProps> = ({
             type="button"
             onClick={onOpenBookPicker}
             data-testid="book-picker-btn"
-            className="px-2 sm:px-3 py-1.5 text-sm font-semibold flex items-center gap-1.5 hover:opacity-80 transition-opacity cursor-pointer whitespace-nowrap"
+            className="pl-2 pr-2.5 sm:pl-3 sm:pr-3 py-1.5 text-sm font-semibold flex items-center gap-1.5 hover:opacity-80 transition-opacity cursor-pointer whitespace-nowrap"
             style={{ color: 'var(--text)' }}
             title="Select Book & Chapter (G)"
           >
             <BookOpen className="w-3.5 h-3.5 hidden sm:inline" style={{ color: 'var(--accent)' }} />
-            <span>
+            <span className="sm:hidden">
+              {book?.shortName ?? 'Luke'} {chapter}
+            </span>
+            <span className="hidden sm:inline">
               {book?.name ?? 'Luke'} {chapter}
             </span>
-            <ChevronDown className="w-3.5 h-3.5" style={{ color: 'var(--text-faint)' }} />
+            <ChevronDown className="w-3.5 h-3.5 ml-0.5" style={{ color: 'var(--text-faint)' }} />
           </button>
 
           <button
@@ -259,7 +273,7 @@ export const TopBar: React.FC<TopBarProps> = ({
             type="button"
             data-testid="version-picker-btn"
             onClick={() => setVersionMenuOpen((v) => !v)}
-            className="px-2.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold flex items-center gap-1 cursor-pointer transition-colors"
+            className="pl-2.5 pr-3 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap"
             style={{
               borderColor: 'var(--border)',
               backgroundColor: 'var(--accent-soft)',
@@ -281,12 +295,12 @@ export const TopBar: React.FC<TopBarProps> = ({
             )}
         </div>
 
-        {/* Parallel View Toggle & Selector */}
-        <div className="hidden sm:flex items-center gap-1 relative" ref={parallelMenuRef}>
+        {/* Parallel View Toggle & Selector (tablet/desktop) */}
+        <div className="hidden md:flex items-center gap-1 relative" ref={parallelMenuRef}>
           <button
             type="button"
             onClick={onToggleParallel}
-            className="px-2 py-1.5 rounded-lg border text-xs font-medium flex items-center gap-1.5 cursor-pointer transition-colors"
+            className="px-2.5 py-1.5 rounded-lg border text-xs font-medium flex items-center gap-1.5 cursor-pointer transition-colors"
             style={{
               borderColor: parallelEnabled ? 'var(--accent)' : 'var(--border)',
               backgroundColor: parallelEnabled ? 'var(--accent-soft)' : 'transparent',
@@ -302,7 +316,7 @@ export const TopBar: React.FC<TopBarProps> = ({
               <button
                 type="button"
                 onClick={() => setParallelMenuOpen((v) => !v)}
-                className="px-2 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-1 cursor-pointer"
+                className="pl-2.5 pr-3 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
                 style={{
                   borderColor: 'var(--border)',
                   backgroundColor: 'var(--bg-elevated)',
@@ -311,7 +325,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                 title="Choose parallel version"
               >
                 <span>{parallelVersion?.shortName ?? parallelVersionId}</span>
-                <ChevronDown className="w-3 h-3" />
+                <ChevronDown className="w-3.5 h-3.5" style={{ color: 'var(--text-faint)' }} />
               </button>
               {parallelMenuOpen &&
                 renderVersionGroups(
@@ -327,19 +341,20 @@ export const TopBar: React.FC<TopBarProps> = ({
         </div>
       </div>
 
-      {/* Right: Search, Library, Theme Mode, Settings, Inspector Toggle */}
-      <div className="flex items-center gap-1 sm:gap-1.5">
+      {/* Right: Search, Settings, and desktop tools (collapsed into More menu on mobile) */}
+      <div className="flex items-center gap-1.5 shrink-0">
         <button
           type="button"
           data-testid="search-btn"
           onClick={onOpenSearch}
-          className="px-2.5 py-1.5 rounded-lg border text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer transition-colors"
+          className="p-2 sm:px-2.5 sm:py-1.5 rounded-lg border text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer transition-colors"
           style={{
             borderColor: 'var(--border)',
             backgroundColor: 'var(--bg-elevated)',
             color: 'var(--text-muted)',
           }}
           title="Instant Morphology, Lemma & Text Search (/ or ⌘K)"
+          aria-label="Search"
         >
           <Search className="w-4 h-4" />
           <span className="hidden md:inline">Search</span>
@@ -351,11 +366,12 @@ export const TopBar: React.FC<TopBarProps> = ({
           </kbd>
         </button>
 
+        {/* Desktop-only Library & Color Mode buttons */}
         <button
           type="button"
           data-testid="library-btn"
           onClick={onOpenLibrary}
-          className="p-2 rounded-lg border cursor-pointer transition-colors"
+          className="hidden sm:inline-flex p-2 rounded-lg border cursor-pointer transition-colors"
           style={{
             borderColor: 'var(--border)',
             color: 'var(--text-muted)',
@@ -369,12 +385,12 @@ export const TopBar: React.FC<TopBarProps> = ({
         <button
           type="button"
           onClick={onCycleColorMode}
-          className="p-2 rounded-lg border cursor-pointer transition-colors"
+          className="hidden sm:inline-flex p-2 rounded-lg border cursor-pointer transition-colors"
           style={{
             borderColor: 'var(--border)',
             color: 'var(--text-muted)',
           }}
-          title={`Color mode: ${colorMode === 'auto' ? `Auto (${isDark ? 'Dark' : 'Light'})` : colorMode} — click to cycle`}
+          title={`${colorModeLabel} — click to cycle`}
           aria-label="Cycle color mode"
         >
           {colorMode === 'auto' ? (
@@ -401,18 +417,19 @@ export const TopBar: React.FC<TopBarProps> = ({
           <Settings className="w-4 h-4" />
         </button>
 
+        {/* Desktop-only Inspector Toggle */}
         <button
           type="button"
           data-testid="toggle-inspector-btn"
           onClick={onToggleInspector}
-          className="p-2 rounded-lg border cursor-pointer transition-colors"
+          className="hidden sm:inline-flex p-2 rounded-lg border cursor-pointer transition-colors"
           style={{
             borderColor: inspectorOpen ? 'var(--accent)' : 'var(--border)',
             backgroundColor: inspectorOpen ? 'var(--accent-soft)' : 'transparent',
             color: inspectorOpen ? 'var(--accent)' : 'var(--text-muted)',
           }}
-          title={inspectorOpen ? 'Hide Info Inspector' : 'Show Info Inspector'}
-          aria-label="Toggle Inspector"
+          title={inspectorOpen ? 'Hide Analysis Panel' : 'Show Analysis Panel'}
+          aria-label="Toggle Analysis Panel"
         >
           {inspectorOpen ? (
             <PanelRightClose className="w-4 h-4" />
@@ -420,6 +437,103 @@ export const TopBar: React.FC<TopBarProps> = ({
             <PanelRightOpen className="w-4 h-4" />
           )}
         </button>
+
+        {/* Mobile More Menu (keeps mobile bar uncrowded!) */}
+        <div className="relative sm:hidden" ref={mobileMoreRef}>
+          <button
+            type="button"
+            onClick={() => setMobileMoreOpen((v) => !v)}
+            className="p-2 rounded-lg border cursor-pointer transition-colors"
+            style={{
+              borderColor: mobileMoreOpen ? 'var(--accent)' : 'var(--border)',
+              backgroundColor: mobileMoreOpen ? 'var(--accent-soft)' : 'transparent',
+              color: mobileMoreOpen ? 'var(--accent)' : 'var(--text-muted)',
+            }}
+            aria-label="More options"
+          >
+            <MoreHorizontal className="w-4 h-4" />
+          </button>
+
+          {mobileMoreOpen && (
+            <div
+              className="absolute right-0 top-full mt-2 w-56 rounded-xl border p-1.5 z-50 space-y-0.5"
+              style={{
+                backgroundColor: 'var(--bg-surface)',
+                borderColor: 'var(--border)',
+                boxShadow: 'var(--shadow-lg)',
+              }}
+            >
+              <button
+                type="button"
+                onClick={() => {
+                  onToggleInspector();
+                  setMobileMoreOpen(false);
+                }}
+                className="w-full px-3 py-2 rounded-lg text-left text-xs font-medium flex items-center gap-2.5 cursor-pointer"
+                style={{ color: 'var(--text)' }}
+              >
+                {inspectorOpen ? (
+                  <PanelRightClose className="w-4 h-4" style={{ color: 'var(--accent)' }} />
+                ) : (
+                  <PanelRightOpen className="w-4 h-4" style={{ color: 'var(--text-muted)' }} />
+                )}
+                <span>{inspectorOpen ? 'Hide Analysis Panel' : 'Show Analysis Panel'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  onToggleParallel();
+                  setMobileMoreOpen(false);
+                }}
+                className="w-full px-3 py-2 rounded-lg text-left text-xs font-medium flex items-center gap-2.5 cursor-pointer"
+                style={{ color: 'var(--text)' }}
+              >
+                <Columns2
+                  className="w-4 h-4"
+                  style={{ color: parallelEnabled ? 'var(--accent)' : 'var(--text-muted)' }}
+                />
+                <span>
+                  {parallelEnabled
+                    ? `Disable Parallel (${parallelVersion?.shortName})`
+                    : `Parallel View (${parallelVersion?.shortName})`}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  onOpenLibrary();
+                  setMobileMoreOpen(false);
+                }}
+                className="w-full px-3 py-2 rounded-lg text-left text-xs font-medium flex items-center gap-2.5 cursor-pointer"
+                style={{ color: 'var(--text)' }}
+              >
+                <Database className="w-4 h-4" style={{ color: 'var(--text-muted)' }} />
+                <span>Offline Library &amp; Downloads</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  onCycleColorMode();
+                  setMobileMoreOpen(false);
+                }}
+                className="w-full px-3 py-2 rounded-lg text-left text-xs font-medium flex items-center gap-2.5 cursor-pointer"
+                style={{ color: 'var(--text)' }}
+              >
+                {colorMode === 'auto' ? (
+                  <Monitor className="w-4 h-4" style={{ color: 'var(--text-muted)' }} />
+                ) : colorMode === 'dark' ? (
+                  <Moon className="w-4 h-4" style={{ color: 'var(--text-muted)' }} />
+                ) : (
+                  <Sun className="w-4 h-4" style={{ color: 'var(--text-muted)' }} />
+                )}
+                <span>{colorModeLabel}</span>
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </header>
   );

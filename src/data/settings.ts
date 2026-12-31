@@ -1,11 +1,11 @@
 import type { AppSettings } from '../types';
 
-const SETTINGS_STORAGE_KEY = 'logos-dabar-settings-v1';
+const SETTINGS_STORAGE_KEY = 'logos-dabar-settings-v2';
 const NAV_STORAGE_KEY = 'logos-dabar-nav-v1';
 
 export const DEFAULT_SETTINGS: AppSettings = {
   colorMode: 'auto',
-  themeId: 'parchment',
+  themeId: 'oxford',
   parallelEnabled: false,
   parallelVersionId: 'BSB',
   inspectorOpen: true,
@@ -24,7 +24,6 @@ export const DEFAULT_SETTINGS: AppSettings = {
       enabledLexicons: ['dodson', 'tbesg', 'abbott-smith', 'strongs-grk'],
       showApparatusInInfo: true,
       showApparatusBadges: true,
-      showCommentaryInInfo: true,
       enabledCommentaries: ['tyndale', 'barnes', 'matthew-henry'],
     },
     hebrew: {
@@ -41,7 +40,6 @@ export const DEFAULT_SETTINGS: AppSettings = {
       enabledLexicons: ['tbesh', 'bdb', 'strongs-heb'],
       showApparatusInInfo: true,
       showApparatusBadges: true,
-      showCommentaryInInfo: true,
       enabledCommentaries: ['tyndale', 'keil-delitzsch', 'matthew-henry'],
       showCantillation: true,
       showVowels: true,
@@ -61,16 +59,21 @@ export const DEFAULT_SETTINGS: AppSettings = {
       enabledLexicons: [],
       showApparatusInInfo: true,
       showApparatusBadges: true,
-      showCommentaryInInfo: true,
       enabledCommentaries: ['tyndale', 'jamieson-fausset-brown'],
     },
   },
 };
 
 export function loadSettings(): AppSettings {
+  const defaultInspectorOpen =
+    typeof window !== 'undefined' ? window.innerWidth >= 1024 : true;
   try {
     const raw = localStorage.getItem(SETTINGS_STORAGE_KEY);
-    if (!raw) return structuredClone(DEFAULT_SETTINGS);
+    if (!raw) {
+      const fresh = structuredClone(DEFAULT_SETTINGS);
+      fresh.inspectorOpen = defaultInspectorOpen;
+      return fresh;
+    }
     const parsed = JSON.parse(raw) as Partial<AppSettings>;
     return {
       ...DEFAULT_SETTINGS,
@@ -82,7 +85,9 @@ export function loadSettings(): AppSettings {
       },
     };
   } catch {
-    return structuredClone(DEFAULT_SETTINGS);
+    const fresh = structuredClone(DEFAULT_SETTINGS);
+    fresh.inspectorOpen = defaultInspectorOpen;
+    return fresh;
   }
 }
 

@@ -81,7 +81,7 @@ export const VERSIONS: VersionInfo[] = [
     hasMorphology: false,
     sourceType: 'helloao',
     helloAoId: 'BSB',
-    description: 'Modern, transparent, scholarly public-domain English translation (self-hosted per-book lazy download).',
+    description: 'Modern, transparent, scholarly public-domain English translation.',
     license: 'CC0 / Public Domain',
     granularity: 'book',
   },

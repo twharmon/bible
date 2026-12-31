@@ -15,6 +15,7 @@ import {
 import { COMMENTARIES, LEXICONS, VERSIONS } from '../data/catalog';
 import { COLOR_THEMES } from '../data/themes';
 import type { AppSettings, ColorMode, LanguageKey, LanguageSettings } from '../types';
+import { Select } from './Select';
 
 type SettingsTab = 'appearance' | LanguageKey;
 
@@ -127,22 +128,18 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           <h3 className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-faint)' }}>
             Default {lang} Version
           </h3>
-          <select
+          <Select
+            wrapperClassName="w-full"
             value={ls.defaultVersion}
             onChange={(e) => updateLang(lang, { defaultVersion: e.target.value })}
-            className="w-full rounded-xl border px-3 py-2 text-sm outline-none cursor-pointer"
-            style={{
-              backgroundColor: 'var(--bg)',
-              borderColor: 'var(--border)',
-              color: 'var(--text)',
-            }}
+            style={{ backgroundColor: 'var(--bg)' }}
           >
             {langVersions.map((v) => (
               <option key={v.id} value={v.id}>
                 {v.shortName} — {v.name}
               </option>
             ))}
-          </select>
+          </Select>
         </section>
 
         {/* Word Interaction Settings (Hover & Click) */}
@@ -207,14 +204,14 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           </div>
         </section>
 
-        {/* Whole Verse Reference Version in Info Section */}
+        {/* Whole Verse Reference Version in Analysis Panel */}
         <section
           className="rounded-2xl border p-4 space-y-3"
           style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--border)' }}
         >
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h3 className="text-sm font-semibold">Show Whole Verse in Info Section</h3>
+              <h3 className="text-sm font-semibold">Show Whole Verse in Analysis</h3>
               <p className="text-xs mt-0.5" style={{ color: 'var(--text-muted)' }}>
                 When inspecting a word in {lang}, display the entire verse below parsing info in
                 another preferred version (e.g. English BSB/LEB/NET).
@@ -231,37 +228,32 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
           {ls.showReferenceVerseInInfo && (
             <div className="space-y-1">
-              <label className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
+              <label className="text-xs font-medium block" style={{ color: 'var(--text-muted)' }}>
                 Preferred Reference Version for {lang}
               </label>
-              <select
+              <Select
+                wrapperClassName="w-full"
                 value={ls.referenceVersionId}
                 onChange={(e) => updateLang(lang, { referenceVersionId: e.target.value })}
-                className="w-full rounded-xl border px-3 py-2 text-sm outline-none cursor-pointer"
-                style={{
-                  backgroundColor: 'var(--bg-surface)',
-                  borderColor: 'var(--border)',
-                  color: 'var(--text)',
-                }}
               >
                 {compatibleRefVersions.map((v) => (
                   <option key={v.id} value={v.id}>
                     {v.shortName} — {v.name}
                   </option>
                 ))}
-              </select>
+              </Select>
             </div>
           )}
         </section>
 
-        {/* Lexicons used in Info Section (Greek & Hebrew) */}
+        {/* Lexicons used in Analysis (Greek & Hebrew) */}
         {langLexicons.length > 0 && (
           <section
             className="rounded-2xl border p-4 space-y-3"
             style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--border)' }}
           >
             <div>
-              <h3 className="text-sm font-semibold">Lexicons in Info Section ({lang})</h3>
+              <h3 className="text-sm font-semibold">Lexicons in Analysis ({lang})</h3>
               <p className="text-xs mt-0.5" style={{ color: 'var(--text-muted)' }}>
                 Choose which lexicons appear when hovering/clicking a word and order priority (the
                 top downloaded enabled lexicon supplies the primary gloss).
@@ -471,17 +463,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 onChange={(e) => updateLang(lang, { showApparatusInInfo: e.target.checked })}
                 className="accent-[var(--accent)]"
               />
-              <span>Show apparatus notes in Word Info</span>
-            </label>
-
-            <label className="flex items-center gap-2 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={ls.showCommentaryInInfo}
-                onChange={(e) => updateLang(lang, { showCommentaryInInfo: e.target.checked })}
-                className="accent-[var(--accent)]"
-              />
-              <span>Show commentary excerpts in Word Info</span>
+              <span>Show apparatus notes in Analysis</span>
             </label>
 
             {lang === 'hebrew' && (

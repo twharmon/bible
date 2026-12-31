@@ -199,7 +199,6 @@ export interface LanguageSettings {
   enabledLexicons: string[]; // Ordered by preference (first provides top gloss)
   showApparatusInInfo: boolean;
   showApparatusBadges: boolean;
-  showCommentaryInInfo: boolean;
   enabledCommentaries: string[];
   // Hebrew specific
   showCantillation?: boolean;

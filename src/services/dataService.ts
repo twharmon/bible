@@ -334,7 +334,7 @@ export async function loadBook(
         });
       } else if (version.sourceType === 'helloao') {
         // Fallback if self-hosted BSB wasn't found: fetch chapter 1..N lazily via helloao isn't ideal for full book
-        throw new Error(`Self-hosted ${version.shortName} book ${book.name} unavailable.`);
+        throw new Error(`${version.shortName} book ${book.name} is currently unavailable.`);
       }
     }
 

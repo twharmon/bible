@@ -184,13 +184,13 @@ export const LibraryModal: React.FC<LibraryModalProps> = ({
             </button>
           </div>
 
-          {/* Self-Hosted Offline Texts */}
+          {/* Offline Texts */}
           <section className="space-y-2.5">
             <div>
-              <h3 className="text-sm font-semibold">Self-Hosted Texts (Per-Book Offline Download)</h3>
+              <h3 className="text-sm font-semibold">Bible Texts (Offline Downloads)</h3>
               <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
-                Books download lazily as you open them (~15–120 KB gzipped each). Pre-download a
-                full Testament or Bible for instant whole-corpus search and 100% offline reading.
+                Books download lazily as you open them (~15–120 KB each). Pre-download a full
+                Testament or Bible for instant whole-corpus search and 100% offline reading.
               </p>
             </div>
 

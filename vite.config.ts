@@ -16,8 +16,8 @@ export default defineConfig({
         short_name: 'Logos & Dabar',
         description:
           'Offline-capable Greek New Testament, Hebrew Old Testament, multi-lexicon, morphology search, commentary, and textual apparatus reader.',
-        theme_color: '#faf6ee',
-        background_color: '#faf6ee',
+        theme_color: '#f8f9fb',
+        background_color: '#f8f9fb',
         display: 'standalone',
         start_url: './',
         scope: './',

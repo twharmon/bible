@@ -18,6 +18,7 @@ import {
   type SearchResultBundle,
 } from '../services/searchEngine';
 import type { SearchHit } from '../types';
+import { Select } from './Select';
 
 interface SearchModalProps {
   open: boolean;
@@ -364,19 +365,16 @@ export const SearchModal: React.FC<SearchModalProps> = ({
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <select
+              <Select
+                compact
                 value={versionId}
                 onChange={(e) => {
                   setVersionId(e.target.value);
                   setBookFilter(null);
                   setBuilderMorph({});
                 }}
-                className="text-xs font-semibold rounded-lg border px-2 py-1 outline-none cursor-pointer"
-                style={{
-                  backgroundColor: 'var(--bg-elevated)',
-                  borderColor: 'var(--border)',
-                  color: 'var(--text)',
-                }}
+                className="font-semibold"
+                style={{ backgroundColor: 'var(--bg-elevated)' }}
                 aria-label="Search version"
               >
                 {VERSIONS.map((v) => (
@@ -384,7 +382,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                     {v.shortName} — {v.name}
                   </option>
                 ))}
-              </select>
+              </Select>
 
               {language !== 'english' && (
                 <label
