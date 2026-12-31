@@ -309,50 +309,6 @@ export const ReaderPane: React.FC<ReaderPaneProps> = ({
       className="flex-1 overflow-y-auto px-4 sm:px-8 lg:px-12 py-6 sm:py-9"
     >
       <div className={parallelEnabled ? 'max-w-5xl mx-auto' : 'max-w-3xl mx-auto'}>
-        {/* Chapter Header */}
-        <div
-          className="mb-6 pb-4 border-b flex items-end justify-between gap-4 flex-wrap"
-          style={{ borderColor: 'var(--border)' }}
-        >
-          <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span
-                className="text-xs font-semibold uppercase tracking-widest"
-                style={{ color: 'var(--accent)' }}
-              >
-                {version?.name}
-              </span>
-              {parallelEnabled && parallelVersion && (
-                <span className="text-xs" style={{ color: 'var(--text-faint)' }}>
-                  ‖ {parallelVersion.shortName}
-                </span>
-              )}
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight font-english">
-              {book?.name} {chapter}
-            </h1>
-          </div>
-
-          <div className="flex items-center gap-2 text-xs" style={{ color: 'var(--text-faint)' }}>
-            {version?.hasMorphology && (
-              <span
-                className="px-2 py-0.5 rounded-full border"
-                style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}
-              >
-                Tagged Morphology
-              </span>
-            )}
-            {langSettings.onHover === 'none' && langSettings.onClick === 'none' && (
-              <span
-                className="px-2 py-0.5 rounded-full border"
-                style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}
-              >
-                Pure Reading Mode
-              </span>
-            )}
-          </div>
-        </div>
-
         {/* Loading State (lazy download progress) */}
         {loading && (
           <div
