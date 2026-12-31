@@ -396,9 +396,27 @@ export function applyTheme(themeId: string, colorMode: ColorMode): boolean {
 
   root.dataset.mode = isDark ? 'dark' : 'light';
   root.dataset.theme = theme.id;
+  root.style.colorScheme = isDark ? 'dark' : 'light';
+  root.style.backgroundColor = p.bg;
+  if (document.body) {
+    document.body.style.backgroundColor = p.bg;
+  }
 
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', p.bg);
+  // Match browser/PWA status bar & title bar to the header surface color (var(--bg-surface))
+  const existingMetas = Array.from(document.querySelectorAll('meta[name="theme-color"]'));
+  if (existingMetas.length > 0) {
+    const primary = existingMetas[0];
+    primary.removeAttribute('media');
+    primary.setAttribute('content', p.bgSurface);
+    for (let i = 1; i < existingMetas.length; i++) {
+      existingMetas[i].remove();
+    }
+  } else {
+    const meta = document.createElement('meta');
+    meta.name = 'theme-color';
+    meta.content = p.bgSurface;
+    document.head.appendChild(meta);
+  }
 
   return isDark;
 }
