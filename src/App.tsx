@@ -587,8 +587,6 @@ export const App: React.FC = () => {
         isDark={isDark}
         cachedBooksByVersion={cachedBooksByVersion}
         onOpenBookPicker={() => setBookPickerOpen(true)}
-        onPrevChapter={handlePrevChapter}
-        onNextChapter={handleNextChapter}
         onSelectVersion={handleSelectVersion}
         onToggleParallel={() =>
           setSettings((s) => ({ ...s, parallelEnabled: !s.parallelEnabled }))

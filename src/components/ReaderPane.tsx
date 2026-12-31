@@ -304,11 +304,12 @@ export const ReaderPane: React.FC<ReaderPaneProps> = ({
   };
 
   return (
-    <main
-      ref={scrollRef}
-      className="flex-1 overflow-y-auto px-4 sm:px-8 lg:px-12 py-6 sm:py-9"
-    >
-      <div className={parallelEnabled ? 'max-w-5xl mx-auto' : 'max-w-3xl mx-auto'}>
+    <div className="flex-1 relative min-w-0 flex flex-col overflow-hidden">
+      <main
+        ref={scrollRef}
+        className="flex-1 overflow-y-auto px-4 sm:px-8 lg:px-12 pt-5 sm:pt-8 pb-36"
+      >
+        <div className={parallelEnabled ? 'max-w-5xl mx-auto' : 'max-w-3xl mx-auto'}>
         {/* Loading State (lazy download progress) */}
         {loading && (
           <div
@@ -392,44 +393,50 @@ export const ReaderPane: React.FC<ReaderPaneProps> = ({
             {chapterData.verses.map((v) => renderVerseContent(v))}
           </article>
         )}
+        </div>
+      </main>
 
-        {/* Bottom Chapter Nav */}
-        {!loading && chapterData && (
-          <div
-            className="mt-12 pt-6 border-t flex items-center justify-between gap-4"
-            style={{ borderColor: 'var(--border)' }}
+      {/* Sticky Bottom Chapter Nav */}
+      {!loading && chapterData && (
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 px-4 sm:px-8 pt-8 flex items-center justify-between"
+          style={{
+            paddingBottom: 'max(1rem, env(safe-area-inset-bottom))',
+            background: 'linear-gradient(to top, var(--bg) 35%, transparent)',
+          }}
+        >
+          <button
+            type="button"
+            onClick={onPrevChapter}
+            className="pointer-events-auto w-11 h-11 rounded-full border flex items-center justify-center cursor-pointer transition-transform active:scale-95 hover:opacity-90"
+            style={{
+              borderColor: 'var(--border)',
+              backgroundColor: 'var(--bg-surface)',
+              color: 'var(--text)',
+              boxShadow: 'var(--shadow-md)',
+            }}
+            title="Previous chapter (←)"
+            aria-label="Previous chapter"
           >
-            <button
-              type="button"
-              onClick={onPrevChapter}
-              className="p-2.5 rounded-xl border flex items-center justify-center cursor-pointer transition-colors hover:opacity-80"
-              style={{
-                borderColor: 'var(--border)',
-                backgroundColor: 'var(--bg-surface)',
-                color: 'var(--text)',
-              }}
-              title="Previous chapter"
-              aria-label="Previous chapter"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <button
-              type="button"
-              onClick={onNextChapter}
-              className="p-2.5 rounded-xl border flex items-center justify-center cursor-pointer transition-colors hover:opacity-80"
-              style={{
-                borderColor: 'var(--border)',
-                backgroundColor: 'var(--bg-surface)',
-                color: 'var(--text)',
-              }}
-              title="Next chapter"
-              aria-label="Next chapter"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </div>
-        )}
-      </div>
-    </main>
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+          <button
+            type="button"
+            onClick={onNextChapter}
+            className="pointer-events-auto w-11 h-11 rounded-full border flex items-center justify-center cursor-pointer transition-transform active:scale-95 hover:opacity-90"
+            style={{
+              borderColor: 'var(--border)',
+              backgroundColor: 'var(--bg-surface)',
+              color: 'var(--text)',
+              boxShadow: 'var(--shadow-md)',
+            }}
+            title="Next chapter (→)"
+            aria-label="Next chapter"
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
+        </div>
+      )}
+    </div>
   );
 };

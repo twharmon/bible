@@ -2,8 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   BookOpen,
   ChevronDown,
-  ChevronLeft,
-  ChevronRight,
   Columns2,
   Database,
   Monitor,
@@ -30,8 +28,6 @@ interface TopBarProps {
   isDark: boolean;
   cachedBooksByVersion: Map<string, Set<number>>;
   onOpenBookPicker: () => void;
-  onPrevChapter: () => void;
-  onNextChapter: () => void;
   onSelectVersion: (versionId: string) => void;
   onToggleParallel: () => void;
   onSelectParallelVersion: (versionId: string) => void;
@@ -53,8 +49,6 @@ export const TopBar: React.FC<TopBarProps> = ({
   isDark,
   cachedBooksByVersion,
   onOpenBookPicker,
-  onPrevChapter,
-  onNextChapter,
   onSelectVersion,
   onToggleParallel,
   onSelectParallelVersion,
@@ -218,54 +212,28 @@ export const TopBar: React.FC<TopBarProps> = ({
           </span>
         </button>
 
-        {/* Chapter navigation pill */}
-        <div
-          className="flex items-center rounded-lg border overflow-hidden"
+        {/* Book & Chapter picker button */}
+        <button
+          type="button"
+          onClick={onOpenBookPicker}
+          data-testid="book-picker-btn"
+          className="pl-2.5 pr-3 sm:pl-3 sm:pr-3.5 py-1.5 rounded-lg border text-sm font-semibold flex items-center gap-1.5 hover:opacity-80 transition-opacity cursor-pointer whitespace-nowrap"
           style={{
             borderColor: 'var(--border)',
             backgroundColor: 'var(--bg-elevated)',
+            color: 'var(--text)',
           }}
+          title="Select Book & Chapter (G)"
         >
-          <button
-            type="button"
-            onClick={onPrevChapter}
-            className="p-1.5 sm:px-2 hover:opacity-80 transition-opacity cursor-pointer"
-            style={{ color: 'var(--text-muted)' }}
-            title="Previous Chapter (←)"
-            aria-label="Previous Chapter"
-          >
-            <ChevronLeft className="w-4 h-4" />
-          </button>
-
-          <button
-            type="button"
-            onClick={onOpenBookPicker}
-            data-testid="book-picker-btn"
-            className="pl-2 pr-2.5 sm:pl-3 sm:pr-3 py-1.5 text-sm font-semibold flex items-center gap-1.5 hover:opacity-80 transition-opacity cursor-pointer whitespace-nowrap"
-            style={{ color: 'var(--text)' }}
-            title="Select Book & Chapter (G)"
-          >
-            <BookOpen className="w-3.5 h-3.5 hidden sm:inline" style={{ color: 'var(--accent)' }} />
-            <span className="sm:hidden">
-              {book?.shortName ?? 'Luke'} {chapter}
-            </span>
-            <span className="hidden sm:inline">
-              {book?.name ?? 'Luke'} {chapter}
-            </span>
-            <ChevronDown className="w-3.5 h-3.5 ml-0.5" style={{ color: 'var(--text-faint)' }} />
-          </button>
-
-          <button
-            type="button"
-            onClick={onNextChapter}
-            className="p-1.5 sm:px-2 hover:opacity-80 transition-opacity cursor-pointer"
-            style={{ color: 'var(--text-muted)' }}
-            title="Next Chapter (→)"
-            aria-label="Next Chapter"
-          >
-            <ChevronRight className="w-4 h-4" />
-          </button>
-        </div>
+          <BookOpen className="w-3.5 h-3.5 hidden sm:inline" style={{ color: 'var(--accent)' }} />
+          <span className="sm:hidden">
+            {book?.shortName ?? 'Luke'} {chapter}
+          </span>
+          <span className="hidden sm:inline">
+            {book?.name ?? 'Luke'} {chapter}
+          </span>
+          <ChevronDown className="w-3.5 h-3.5 ml-0.5" style={{ color: 'var(--text-faint)' }} />
+        </button>
 
         {/* Version Switcher */}
         <div className="relative" ref={versionMenuRef}>
