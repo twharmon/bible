@@ -446,31 +446,30 @@ export const ReaderPane: React.FC<ReaderPaneProps> = ({
             <button
               type="button"
               onClick={onPrevChapter}
-              className="px-4 py-2.5 rounded-xl border text-sm font-medium flex items-center gap-1.5 cursor-pointer transition-colors"
+              className="p-2.5 rounded-xl border flex items-center justify-center cursor-pointer transition-colors hover:opacity-80"
               style={{
                 borderColor: 'var(--border)',
                 backgroundColor: 'var(--bg-surface)',
                 color: 'var(--text)',
               }}
+              title="Previous chapter"
+              aria-label="Previous chapter"
             >
-              <ChevronLeft className="w-4 h-4" />
-              <span>Previous Chapter</span>
+              <ChevronLeft className="w-5 h-5" />
             </button>
-            <span className="text-xs" style={{ color: 'var(--text-faint)' }}>
-              {book?.name} {chapter} · {chapterData.verses.length} verses
-            </span>
             <button
               type="button"
               onClick={onNextChapter}
-              className="px-4 py-2.5 rounded-xl border text-sm font-medium flex items-center gap-1.5 cursor-pointer transition-colors"
+              className="p-2.5 rounded-xl border flex items-center justify-center cursor-pointer transition-colors hover:opacity-80"
               style={{
                 borderColor: 'var(--border)',
                 backgroundColor: 'var(--bg-surface)',
                 color: 'var(--text)',
               }}
+              title="Next chapter"
+              aria-label="Next chapter"
             >
-              <span>Next Chapter</span>
-              <ChevronRight className="w-4 h-4" />
+              <ChevronRight className="w-5 h-5" />
             </button>
           </div>
         )}
