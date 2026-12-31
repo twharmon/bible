@@ -37,4 +37,4 @@ npm run sync-data  # Re-fetch & re-compile public/data/*.json.gz from upstream s
 
 ## GitHub Pages Deployment
 
-The included workflow ([.github/workflows/deploy.yml](.github/workflows/deploy.yml)) automatically builds and deploys `dist/` (including self-hosted `data/*.json.gz`) to GitHub Pages on every push to `main`.
+The included workflow ([.github/workflows/deploy.yml](.github/workflows/deploy.yml)) automatically builds and deploys `dist/` (including self-hosted `data/*.json.gz`) to GitHub Pages on every push to `master`.
