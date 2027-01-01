@@ -16,21 +16,14 @@ export default defineConfig({
         short_name: 'Logos & Dabar',
         description:
           'Offline-capable Greek New Testament, Hebrew Old Testament, multi-lexicon, morphology search, commentary, and textual apparatus reader.',
-        theme_color: '#1a2331',
-        background_color: '#0e131b',
+        // Intentionally omit theme_color & background_color (overriding vite-plugin-pwa's
+        // defaults) so Android WebAPKs don't bake a hardcoded dark or light shell color.
+        // Runtime colors are controlled by <meta name="theme-color">, color-scheme, and CSS.
+        theme_color: undefined,
+        background_color: undefined,
         display: 'standalone',
         start_url: './',
         scope: './',
-        user_preferences: {
-          color_scheme_light: {
-            theme_color: '#ffffff',
-            background_color: '#f8f9fb',
-          },
-          color_scheme_dark: {
-            theme_color: '#1a2331',
-            background_color: '#0e131b',
-          },
-        },
         icons: [
           {
             src: 'icon.svg',
@@ -45,7 +38,7 @@ export default defineConfig({
             purpose: 'maskable',
           },
         ],
-      } as Record<string, unknown>,
+      },
       workbox: {
         // Keep public/data/** strictly lazy on-demand into IndexedDB — never eagerly precache!
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
