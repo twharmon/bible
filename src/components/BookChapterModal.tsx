@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, CheckCircle2, Search, X } from 'lucide-react';
+import { ArrowRight, Search, X } from 'lucide-react';
 import { BOOK_BY_ID, NT_BOOKS, OT_BOOKS, parseReference } from '../data/books';
 import { VERSION_BY_ID } from '../data/catalog';
 import type { BookMeta, Testament } from '../types';
@@ -230,7 +230,6 @@ export const BookChapterModal: React.FC<BookChapterModalProps> = ({
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-2 gap-1.5">
               {filteredBooks.map((b) => {
                 const isSelected = selectedBook.id === b.id;
-                const isCached = cachedSet.has(b.id);
                 return (
                   <button
                     key={b.id}
@@ -252,18 +251,8 @@ export const BookChapterModal: React.FC<BookChapterModalProps> = ({
                     }}
                   >
                     <span className="truncate">{b.name}</span>
-                    <span className="flex items-center gap-1 shrink-0">
-                      {isCached && (
-                        <span title="Cached offline">
-                          <CheckCircle2
-                            className="w-3.5 h-3.5"
-                            style={{ color: 'var(--accent-2)' }}
-                          />
-                        </span>
-                      )}
-                      <span className="text-[11px]" style={{ color: 'var(--text-faint)' }}>
-                        {b.chapters}
-                      </span>
+                    <span className="text-[11px] shrink-0" style={{ color: 'var(--text-faint)' }}>
+                      {b.chapters}
                     </span>
                   </button>
                 );
