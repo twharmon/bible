@@ -575,7 +575,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="h-full flex flex-col overflow-hidden" style={{ backgroundColor: 'var(--bg)' }}>
+    <div className="flex-1 min-h-0 flex flex-col overflow-hidden" style={{ backgroundColor: 'var(--bg)' }}>
       <TopBar
         versionId={nav.versionId}
         bookId={nav.bookId}

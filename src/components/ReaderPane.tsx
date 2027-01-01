@@ -304,10 +304,10 @@ export const ReaderPane: React.FC<ReaderPaneProps> = ({
   };
 
   return (
-    <div className="flex-1 relative min-w-0 flex flex-col overflow-hidden">
+    <div className="flex-1 relative min-w-0 min-h-0 flex flex-col overflow-hidden">
       <main
         ref={scrollRef}
-        className="flex-1 min-h-0 overflow-y-auto px-4 sm:px-8 lg:px-12 pt-5 sm:pt-8 pb-20"
+        className="flex-1 min-h-0 overflow-y-auto overscroll-y-contain px-4 sm:px-8 lg:px-12 pt-5 sm:pt-8 pb-20"
       >
         <div className={parallelEnabled ? 'max-w-5xl mx-auto' : 'max-w-3xl mx-auto'}>
         {/* Loading State (lazy download progress) */}
