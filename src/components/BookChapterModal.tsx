@@ -179,7 +179,7 @@ export const BookChapterModal: React.FC<BookChapterModalProps> = ({
                 boxShadow: testament === 'NT' ? 'var(--shadow-sm)' : 'none',
               }}
             >
-              New Testament (Greek · 27)
+              New Testament
             </button>
             <button
               type="button"
@@ -195,7 +195,7 @@ export const BookChapterModal: React.FC<BookChapterModalProps> = ({
                 boxShadow: testament === 'OT' ? 'var(--shadow-sm)' : 'none',
               }}
             >
-              Old Testament (Hebrew · 39)
+              Old Testament
             </button>
           </div>
         </div>
