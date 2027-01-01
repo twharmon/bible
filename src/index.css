@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: light dark;
   --bg: #f8f9fb;
   --bg-elevated: #eff2f6;
   --bg-surface: #ffffff;
@@ -29,6 +30,38 @@
   --font-hebrew: 'SBL Hebrew', 'Ezra SIL', 'Frank Ruhl Libre', 'Noto Serif Hebrew', 'Times New Roman', serif;
   --font-english: 'Newsreader', 'Literata', 'Georgia', 'Times New Roman', serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e131b;
+    --bg-elevated: #151c27;
+    --bg-surface: #1a2331;
+    --bg-subtle: #222e40;
+    --text: #e6edf7;
+    --text-muted: #9db0c8;
+    --text-faint: #6b7e96;
+    --border: #253245;
+    --border-strong: #384b66;
+    --accent: #6aa4ff;
+    --accent-soft: rgba(106, 164, 255, 0.16);
+    --accent-text: #0a1220;
+    --accent-2: #e2b55a;
+    --accent-2-soft: rgba(226, 181, 90, 0.15);
+    --hover-word: rgba(106, 164, 255, 0.16);
+    --pinned-word: rgba(106, 164, 255, 0.24);
+    --pinned-ring: #6aa4ff;
+    --search-hit: rgba(226, 181, 90, 0.30);
+    --verse-num: #7eb2ff;
+  }
+}
+
+:root[data-mode="light"] {
+  color-scheme: light;
+}
+
+:root[data-mode="dark"] {
+  color-scheme: dark;
 }
 
 * {

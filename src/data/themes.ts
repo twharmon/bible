@@ -402,15 +402,32 @@ export function applyTheme(themeId: string, colorMode: ColorMode): boolean {
     document.body.style.backgroundColor = p.bg;
   }
 
-  // Match browser/PWA status bar & title bar to the header surface color (var(--bg-surface))
-  const existingMetas = Array.from(document.querySelectorAll('meta[name="theme-color"]'));
-  if (existingMetas.length > 0) {
-    const primary = existingMetas[0];
-    primary.removeAttribute('media');
-    primary.setAttribute('content', p.bgSurface);
-    for (let i = 1; i < existingMetas.length; i++) {
-      existingMetas[i].remove();
-    }
+  // Update <meta name="color-scheme"> so browser & Android gesture pill match active mode
+  let csMeta = document.querySelector('meta[name="color-scheme"]');
+  if (!csMeta) {
+    csMeta = document.createElement('meta');
+    csMeta.setAttribute('name', 'color-scheme');
+    document.head.appendChild(csMeta);
+  }
+  csMeta.setAttribute('content', colorMode === 'auto' ? 'light dark' : isDark ? 'dark' : 'light');
+
+  // Match browser/PWA status bar & title bar to the header surface color (var(--bg-surface)).
+  // In 'auto' mode, preserve media-queried light/dark tags so Chrome/Android adapts natively!
+  for (const el of Array.from(document.querySelectorAll('meta[name="theme-color"]'))) {
+    el.remove();
+  }
+  if (colorMode === 'auto') {
+    const lightMeta = document.createElement('meta');
+    lightMeta.name = 'theme-color';
+    lightMeta.media = '(prefers-color-scheme: light)';
+    lightMeta.content = theme.light.bgSurface;
+    document.head.appendChild(lightMeta);
+
+    const darkMeta = document.createElement('meta');
+    darkMeta.name = 'theme-color';
+    darkMeta.media = '(prefers-color-scheme: dark)';
+    darkMeta.content = theme.dark.bgSurface;
+    document.head.appendChild(darkMeta);
   } else {
     const meta = document.createElement('meta');
     meta.name = 'theme-color';
