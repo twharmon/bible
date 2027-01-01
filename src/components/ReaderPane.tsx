@@ -307,7 +307,7 @@ export const ReaderPane: React.FC<ReaderPaneProps> = ({
     <div className="flex-1 relative min-w-0 min-h-0 flex flex-col overflow-hidden">
       <main
         ref={scrollRef}
-        className="flex-1 min-h-0 overflow-y-auto overscroll-y-contain px-4 sm:px-8 lg:px-12 pt-5 sm:pt-8 pb-20"
+        className="flex-1 min-h-0 overflow-y-auto overscroll-y-contain px-4 sm:px-8 lg:px-12 pt-5 sm:pt-8 pb-24"
       >
         <div className={parallelEnabled ? 'max-w-5xl mx-auto' : 'max-w-3xl mx-auto'}>
         {/* Loading State (lazy download progress) */}
@@ -396,24 +396,23 @@ export const ReaderPane: React.FC<ReaderPaneProps> = ({
         </div>
       </main>
 
-      {/* Docked Bottom Chapter Nav */}
+      {/* Floating Bottom Chapter Nav */}
       <nav
         aria-label="Chapter navigation"
-        className="shrink-0 border-t px-4 sm:px-8 pt-2 flex items-center justify-between select-none"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 px-4 sm:px-8 flex items-center justify-between select-none"
         style={{
-          backgroundColor: 'var(--bg-surface)',
-          borderColor: 'var(--border)',
-          paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom))',
+          paddingBottom: 'max(1rem, env(safe-area-inset-bottom))',
         }}
       >
         <button
           type="button"
           onClick={onPrevChapter}
-          className="w-10 h-10 rounded-full border flex items-center justify-center cursor-pointer transition-transform active:scale-95 hover:opacity-80"
+          className="pointer-events-auto w-11 h-11 rounded-full border flex items-center justify-center cursor-pointer transition-transform active:scale-95 hover:opacity-90"
           style={{
             borderColor: 'var(--border)',
-            backgroundColor: 'var(--bg-elevated)',
+            backgroundColor: 'var(--bg-surface)',
             color: 'var(--text)',
+            boxShadow: 'var(--shadow-md)',
           }}
           title="Previous chapter (←)"
           aria-label="Previous chapter"
@@ -423,11 +422,12 @@ export const ReaderPane: React.FC<ReaderPaneProps> = ({
         <button
           type="button"
           onClick={onNextChapter}
-          className="w-10 h-10 rounded-full border flex items-center justify-center cursor-pointer transition-transform active:scale-95 hover:opacity-80"
+          className="pointer-events-auto w-11 h-11 rounded-full border flex items-center justify-center cursor-pointer transition-transform active:scale-95 hover:opacity-90"
           style={{
             borderColor: 'var(--border)',
-            backgroundColor: 'var(--bg-elevated)',
+            backgroundColor: 'var(--bg-surface)',
             color: 'var(--text)',
+            boxShadow: 'var(--shadow-md)',
           }}
           title="Next chapter (→)"
           aria-label="Next chapter"
