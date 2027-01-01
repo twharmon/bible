@@ -414,7 +414,7 @@ export const ReaderPane: React.FC<ReaderPaneProps> = ({
             color: 'var(--text)',
             boxShadow: 'var(--shadow-md)',
           }}
-          title="Previous chapter (←)"
+          title="Previous chapter (Left arrow)"
           aria-label="Previous chapter"
         >
           <ChevronLeft className="w-5 h-5" />
@@ -429,7 +429,7 @@ export const ReaderPane: React.FC<ReaderPaneProps> = ({
             color: 'var(--text)',
             boxShadow: 'var(--shadow-md)',
           }}
-          title="Next chapter (→)"
+          title="Next chapter (Right arrow)"
           aria-label="Next chapter"
         >
           <ChevronRight className="w-5 h-5" />

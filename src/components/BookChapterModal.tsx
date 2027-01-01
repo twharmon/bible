@@ -105,68 +105,61 @@ export const BookChapterModal: React.FC<BookChapterModalProps> = ({
         }}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header & Quick Jump */}
+        {/* Quick Jump & Testament Toggle */}
         <div
           className="p-3.5 sm:p-4 border-b flex flex-col gap-3"
           style={{ borderColor: 'var(--border)' }}
         >
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <h2 className="text-base font-semibold">Go to Passage</h2>
-              <span
-                className="text-xs px-2 py-0.5 rounded-full font-medium"
-                style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--text-muted)' }}
+          <div className="flex items-center gap-2">
+            <form
+              onSubmit={handleQuickJumpSubmit}
+              className="flex-1 flex items-center gap-2 min-w-0"
+            >
+              <div
+                className="flex-1 flex items-center gap-2 px-3 py-2 rounded-xl border min-w-0"
+                style={{
+                  backgroundColor: 'var(--bg)',
+                  borderColor: 'var(--border-strong)',
+                }}
               >
-                Click Book → Chapter
-              </span>
-            </div>
+                <Search className="w-4 h-4 shrink-0" style={{ color: 'var(--text-faint)' }} />
+                <input
+                  ref={inputRef}
+                  type="text"
+                  value={quickJump}
+                  onChange={(e) => setQuickJump(e.target.value)}
+                  placeholder="Jump directly (e.g. Luke 2, Gen 1:1, Ps 23, Rom 8) or filter books..."
+                  className="w-full bg-transparent outline-none text-sm"
+                  style={{ color: 'var(--text)' }}
+                />
+              </div>
+              {parsedJump && (
+                <button
+                  type="submit"
+                  className="px-3.5 py-2 rounded-xl text-sm font-semibold flex items-center gap-1.5 cursor-pointer shrink-0"
+                  style={{
+                    backgroundColor: 'var(--accent)',
+                    color: 'var(--accent-text)',
+                  }}
+                >
+                  <span>
+                    {BOOK_BY_ID.get(parsedJump.bookId)?.shortName} {parsedJump.chapter}
+                    {parsedJump.verse ? `:${parsedJump.verse}` : ''}
+                  </span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </form>
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 rounded-lg cursor-pointer"
-              style={{ color: 'var(--text-muted)' }}
+              className="p-2.5 rounded-xl border cursor-pointer shrink-0"
+              style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}
               aria-label="Close"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
-
-          <form onSubmit={handleQuickJumpSubmit} className="flex items-center gap-2">
-            <div
-              className="flex-1 flex items-center gap-2 px-3 py-2 rounded-xl border"
-              style={{
-                backgroundColor: 'var(--bg)',
-                borderColor: 'var(--border-strong)',
-              }}
-            >
-              <Search className="w-4 h-4 shrink-0" style={{ color: 'var(--text-faint)' }} />
-              <input
-                ref={inputRef}
-                type="text"
-                value={quickJump}
-                onChange={(e) => setQuickJump(e.target.value)}
-                placeholder="Jump directly (e.g. Luke 2, Gen 1:1, Ps 23, Rom 8) or filter books..."
-                className="w-full bg-transparent outline-none text-sm"
-                style={{ color: 'var(--text)' }}
-              />
-            </div>
-            {parsedJump && (
-              <button
-                type="submit"
-                className="px-3.5 py-2 rounded-xl text-sm font-semibold flex items-center gap-1.5 cursor-pointer shrink-0"
-                style={{
-                  backgroundColor: 'var(--accent)',
-                  color: 'var(--accent-text)',
-                }}
-              >
-                <span>
-                  {BOOK_BY_ID.get(parsedJump.bookId)?.shortName} {parsedJump.chapter}
-                  {parsedJump.verse ? `:${parsedJump.verse}` : ''}
-                </span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            )}
-          </form>
 
           {/* Testament Toggle */}
           <div className="flex items-center justify-between flex-wrap gap-2">

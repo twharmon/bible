@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { CheckCircle2, Database, Download, Loader2, Trash2, X } from 'lucide-react';
+import { CheckCircle2, ChevronRight, Database, Download, Loader2, Trash2, X } from 'lucide-react';
 import { LEXICONS, VERSIONS } from '../data/catalog';
 import { clearAllCaches, getCacheSummary } from '../db/storage';
 import {
@@ -285,7 +285,12 @@ export const LibraryModal: React.FC<LibraryModalProps> = ({
               <h3 className="text-sm font-semibold">Downloadable Greek &amp; Hebrew Lexicons</h3>
               <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
                 Download multiple scholarly lexicons for offline use, then choose which ones appear
-                in Settings → Greek / Hebrew.
+                in{' '}
+                <span className="inline-flex items-center gap-0.5">
+                  <span>Settings</span>
+                  <ChevronRight className="w-3 h-3 shrink-0" aria-hidden="true" />
+                  <span>Greek / Hebrew</span>
+                </span>.
               </p>
             </div>
 
