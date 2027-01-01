@@ -77,7 +77,6 @@ export const BookChapterModal: React.FC<BookChapterModalProps> = ({
     return t === 'NT' ? defaultGreekVersion : defaultHebrewVersion;
   };
   const targetVerId = targetVersionForTestament(testament);
-  const targetVer = VERSION_BY_ID.get(targetVerId);
   const cachedSet = cachedBooksByVersion.get(targetVerId) ?? new Set<number>();
 
   const handleQuickJumpSubmit = (e: React.FormEvent) => {
@@ -162,54 +161,42 @@ export const BookChapterModal: React.FC<BookChapterModalProps> = ({
           </div>
 
           {/* Testament Toggle */}
-          <div className="flex items-center justify-between flex-wrap gap-2">
-            <div
-              className="inline-flex rounded-xl p-1 border"
-              style={{ backgroundColor: 'var(--bg-elevated)', borderColor: 'var(--border)' }}
+          <div
+            className="inline-flex self-start rounded-xl p-1 border"
+            style={{ backgroundColor: 'var(--bg-elevated)', borderColor: 'var(--border)' }}
+          >
+            <button
+              type="button"
+              data-testid="tab-nt"
+              onClick={() => {
+                setTestament('NT');
+                if (selectedBook.testament !== 'NT') setSelectedBook(NT_BOOKS[2]); // Luke
+              }}
+              className="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+              style={{
+                backgroundColor: testament === 'NT' ? 'var(--bg-surface)' : 'transparent',
+                color: testament === 'NT' ? 'var(--accent)' : 'var(--text-muted)',
+                boxShadow: testament === 'NT' ? 'var(--shadow-sm)' : 'none',
+              }}
             >
-              <button
-                type="button"
-                data-testid="tab-nt"
-                onClick={() => {
-                  setTestament('NT');
-                  if (selectedBook.testament !== 'NT') setSelectedBook(NT_BOOKS[2]); // Luke
-                }}
-                className="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
-                style={{
-                  backgroundColor: testament === 'NT' ? 'var(--bg-surface)' : 'transparent',
-                  color: testament === 'NT' ? 'var(--accent)' : 'var(--text-muted)',
-                  boxShadow: testament === 'NT' ? 'var(--shadow-sm)' : 'none',
-                }}
-              >
-                New Testament (Greek · 27)
-              </button>
-              <button
-                type="button"
-                data-testid="tab-ot"
-                onClick={() => {
-                  setTestament('OT');
-                  if (selectedBook.testament !== 'OT') setSelectedBook(OT_BOOKS[0]); // Genesis
-                }}
-                className="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
-                style={{
-                  backgroundColor: testament === 'OT' ? 'var(--bg-surface)' : 'transparent',
-                  color: testament === 'OT' ? 'var(--accent)' : 'var(--text-muted)',
-                  boxShadow: testament === 'OT' ? 'var(--shadow-sm)' : 'none',
-                }}
-              >
-                Old Testament (Hebrew · 39)
-              </button>
-            </div>
-
-            <div className="text-xs flex items-center gap-1.5" style={{ color: 'var(--text-muted)' }}>
-              <span>Opens in</span>
-              <span
-                className="px-2 py-0.5 rounded font-semibold"
-                style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
-              >
-                {targetVer?.shortName ?? targetVerId}
-              </span>
-            </div>
+              New Testament (Greek · 27)
+            </button>
+            <button
+              type="button"
+              data-testid="tab-ot"
+              onClick={() => {
+                setTestament('OT');
+                if (selectedBook.testament !== 'OT') setSelectedBook(OT_BOOKS[0]); // Genesis
+              }}
+              className="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+              style={{
+                backgroundColor: testament === 'OT' ? 'var(--bg-surface)' : 'transparent',
+                color: testament === 'OT' ? 'var(--accent)' : 'var(--text-muted)',
+                boxShadow: testament === 'OT' ? 'var(--shadow-sm)' : 'none',
+              }}
+            >
+              Old Testament (Hebrew · 39)
+            </button>
           </div>
         </div>
 
